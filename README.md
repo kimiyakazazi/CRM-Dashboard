@@ -1,13 +1,25 @@
 # Nexa CRM dashboard
 
-A responsive implementation of the linked Figma dashboard, built with HTML, CSS and JavaScript. Customer creation and search use sample data stored in the browser's localStorage; there is no server or shared database.
+A React + Vite implementation of the Figma dashboard. Customer creation and search use sample data stored in browser localStorage; there is no backend.
 
 ## Run locally
 
-Open `index.html` in a modern browser, or serve the directory with:
+Requires Node.js 18 or newer.
 
 ```sh
-python -m http.server 8000
+npm install
+npm run dev
 ```
 
-Then visit http://localhost:8000.
+Open the URL printed by Vite. `npm run build` creates the production build in `dist/`.
+
+## Reuse components and tokens
+
+Import components from `src/components`, for example:
+
+```jsx
+import { Button, Card, Badge } from './components';
+<Card><Badge tone="green">Active</Badge><Button>Save</Button></Card>
+```
+
+Dashboard CSS custom properties live in `src/styles/tokens.css`; use them as `var(--color-brand)` or `var(--space-4)`. They reflect the linked dashboard's visual values, which were not bound to Foundation variables in Figma. They are not a complete or automatically synchronized export of the Foundation design system. Components use `src/styles/dashboard.css`; both stylesheets are imported once in `src/main.jsx`.
