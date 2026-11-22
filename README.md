@@ -23,3 +23,7 @@ import { Button, Card, Badge } from './components';
 ```
 
 Dashboard CSS custom properties live in `src/styles/tokens.css`; use them as `var(--color-brand)` or `var(--space-4)`. They reflect the linked dashboard's visual values, which were not bound to Foundation variables in Figma. They are not a complete or automatically synchronized export of the Foundation design system. Components use `src/styles/dashboard.css`; both stylesheets are imported once in `src/main.jsx`.
+
+## Design documentation
+
+See [Figma Foundation documentation](docs/FIGMA-DOCUMENTATION.md) for the snapshot of the updated Figma documentation, [design guidelines](docs/design.md) for the separately reviewed token export and project guidance, and the [visual design-system reference](docs/design-system.html).

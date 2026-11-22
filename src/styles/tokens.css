@@ -1,13 +1,2 @@
-/* Dashboard tokens are based on the unbound values of Figma frame 210:416.
-   These are application tokens, not a complete export of Foundation variables. */
-:root {
-  --color-background: #f6f7fb; --color-surface: #fff; --color-surface-muted: #f3f5fa;
-  --color-text: #232940; --color-text-muted: #7d879d; --color-border: #e5e9f1;
-  --color-brand: #6458ef; --color-brand-hover: #5145d8; --color-brand-soft: #eeecff;
-  --color-sidebar: #1a2037; --color-sidebar-active: #2d3550; --color-sidebar-text: #9da6be;
-  --color-success: #15845e; --color-success-soft: #e7f7ee; --color-warning: #9d7228; --color-warning-soft: #fff4de;
-  --color-info: #4476cb; --color-info-soft: #ecf2ff;
-  --radius-sm: 7px; --radius-md: 9px; --radius-lg: 12px; --radius-xl: 14px; --radius-full: 9999px;
-  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px;
-  --font-family: Inter, Arial, sans-serif;
-}
+/* Dashboard values reflect Figma frame 246:438; they are not a full Foundation export. */
+:root{--color-background:#f3f4f6;--color-surface:#fff;--color-surface-muted:#f3f4f6;--color-text:#000;--color-text-muted:#374151;--color-border:#e5e7eb;--color-brand:#0ea5e9;--color-brand-hover:#0284c7;--color-brand-soft:#e0f2fe;--color-sidebar:#082f49;--color-sidebar-active:#075985;--color-sidebar-text:#e0f2fe;--color-success:#166534;--color-success-soft:#dcfce7;--color-warning:#854d0e;--color-warning-soft:#fef9c3;--color-info:#1e40af;--color-info-soft:#dbeafe;--font-family:Inter,Arial,sans-serif}
