@@ -23,7 +23,7 @@ Choose tokens according to their semantic role:
 | Border and icon | `--Border-primary-default`, `--Border-primary-hover`, `--Border-brand`, `--Icon-primary`, `--Icon-secondery`, `--Icon-brand` |
 | Status | The defined `--Background-*`, `--Surface-*`, `--Text-*`, and `--Icon-*` families for `success`, `warning`, `error`, and `info` |
 
-The library's current brand palette uses indigo: `--Brand-500` is `#6366f1` and `--Brand-600` is `#4f46e5`. The dashboard's `--color-brand: #6458ef` is separate; do not assume the values are equivalent. Do not communicate status through color alone: include meaningful text or an icon. Check contrast for actual text, control, and surface combinations; the presence of a token does not guarantee sufficient contrast.
+The library's current brand palette uses indigo: `--Brand-500` is `#6366f1` and `--Brand-600` is `#4f46e5`. The dashboard uses `#6366f1` for its local `--color-brand`, matching the primary button in Figma frame 246:438; its local tokens are not synchronized with the library. Do not communicate status through color alone: include meaningful text or an icon. Check contrast for actual text, control, and surface combinations; the presence of a token does not guarantee sufficient contrast.
 
 ## Typography
 
@@ -94,4 +94,4 @@ The reviewed token file contains `:root` collections and does not define separat
 
 ## Dashboard v2 implementation
 
-The dashboard now follows Figma frame 246:438. Its local application tokens reflect that frame's blue palette and do not replace or synchronize the separately reviewed Foundation token export described above. The greeting date, metrics, pipeline, and initial follow-ups are illustrative. Customer records remain in the existing `nexa-customers` browser storage; inbound calls add a customer with a locally saved next step and display it in the follow-up list. Follow-up completion is temporary for the current session, and call, email, notifications and navigation do not connect to external services. The scheduled time options are example labels, not calendar reminders.
+The dashboard now follows Figma frame 246:438. Its local application tokens reflect that frame's indigo palette and do not replace or synchronize the separately reviewed Foundation token export described above. The greeting date, metrics, pipeline, and initial follow-ups are illustrative. Customer records remain in the existing `nexa-customers` browser storage; inbound calls add a customer with a locally saved next step and display it in the follow-up list. Follow-up completion is temporary for the current session, and call, email, notifications and navigation do not connect to external services. The scheduled time options are example labels, not calendar reminders.
