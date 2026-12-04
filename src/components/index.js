@@ -1,1 +1,1 @@
-export { Avatar, Badge, Button, Card, SectionHeading } from './ui.jsx';
+export { Avatar, Badge, Button, Card, Checkbox, Field, Pagination, SearchField, SectionHeading, SegmentedControl } from './ui.jsx';

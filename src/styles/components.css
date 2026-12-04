@@ -1,0 +1,131 @@
+.sales-app {
+  --ui-brand: #0369a1;
+  --ui-brand-hover: #075985;
+  --ui-brand-pressed: #082f49;
+  --ui-selected: #e0f2fe;
+  --ui-text: #1f2937;
+  --ui-border: #d1d5db;
+  --ui-disabled: #f3f4f6;
+  --ui-radius: 12px;
+}
+
+.sales-app .ui-button {
+  gap: 8px;
+  border-radius: var(--ui-radius);
+  min-height: 44px;
+}
+.sales-app .ui-button--sm { min-height: 36px; padding: 6px 12px; font-size: 14px; }
+.sales-app .ui-button--icon { width: 36px; height: 36px; min-height: 36px; padding: 0; }
+.sales-app .ui-button.primary { background: var(--ui-brand); border-color: var(--ui-brand); color: #fff; }
+.sales-app .ui-button.primary:hover { background: var(--ui-brand-hover); border-color: var(--ui-brand-hover); }
+.sales-app .ui-button.primary:active { background: var(--ui-brand-pressed); border-color: var(--ui-brand-pressed); }
+.sales-app .ui-button.secondary { color: #0c4a6e; border-color: #0c4a6e; background: #fff; }
+.sales-app .ui-button.secondary:hover { background: #f0f9ff; }
+.sales-app .ui-button.secondary:active { background: var(--ui-selected); }
+.sales-app .ui-button:disabled { background: var(--ui-disabled); color: #6b7280; border-color: var(--ui-disabled); cursor: default; }
+.sales-app .ui-button:focus-visible,
+.sales-app .ui-segmented button:focus-visible,
+.sales-app .ui-pagination button:focus-visible { outline: 2px solid var(--ui-brand); outline-offset: 3px; }
+
+.sales-app .ui-tag { min-height: 24px; padding: 3px 8px; line-height: 16px; }
+.sales-app .ui-tag--md { min-height: 28px; padding-inline: 10px; }
+.sales-app .ui-tag--outline { background: transparent; border: 1px solid currentColor; }
+
+.sales-app .ui-field { display: block; font-size: 14px; font-weight: 500; }
+.ui-field-control { position: relative; display: block; margin-top: 6px; }
+.sales-app .ui-field-control :is(input, select) {
+  display: block;
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  color: var(--ui-text);
+  background: #fff;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+}
+.ui-field-control.has-icon > img { position: absolute; top: 50%; left: 12px; transform: translateY(-50%); pointer-events: none; }
+.sales-app .ui-field-control.has-icon :is(input, select) { padding-left: 38px; }
+.sales-app .ui-field-control :is(input, select):hover:not(:disabled) { border-color: #9ca3af; }
+.sales-app .ui-field-control :is(input, select):focus-visible { outline: 2px solid var(--ui-brand); outline-offset: 1px; }
+.sales-app .ui-field-control :is(input, select):disabled { background: var(--ui-disabled); color: #6b7280; }
+.sales-app .ui-field-control [aria-invalid="true"] { border-color: #dc2626; }
+.sales-app label.ui-search { background: #fff; border: 1px solid var(--ui-border); }
+.sales-app label.ui-search:hover { border-color: #9ca3af; }
+.sales-app label.ui-search:focus-within { outline: 2px solid var(--ui-brand); outline-offset: 1px; }
+.sales-app .ui-search input:focus-visible { outline: none; }
+.sales-app .ui-checkbox { width: 16px; height: 16px; accent-color: var(--ui-brand); flex: none; }
+
+.ui-segmented, .ui-pagination {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+}
+.ui-segmented { border: 1px solid #e5e7eb; border-radius: var(--ui-radius); background: #fff; }
+.ui-segmented button, .ui-pagination button {
+  min-height: 32px;
+  min-width: 32px;
+  border: 0;
+  padding: 4px 10px;
+  border-radius: 8px;
+  color: var(--ui-text);
+  background: transparent;
+  font-size: 13px;
+}
+.ui-segmented button:hover, .ui-pagination button:hover:not(:disabled) { background: #f3f4f6; }
+.ui-segmented button[aria-pressed="true"], .ui-pagination button[aria-current="page"] { color: #082f49; background: var(--ui-selected); }
+.ui-pagination button:disabled { color: #6b7280; cursor: default; }
+.ui-pagination span { padding-inline: 6px; }
+
+.ui-date-field { position: relative; margin-top: 14px; min-width: 0; font-size: 14px; font-weight: 500; }
+.ui-date-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: #fff;
+  color: var(--ui-text);
+  text-align: left;
+}
+.ui-calendar {
+  position: relative;
+  z-index: 1;
+  width: min(336px, calc(100vw - 72px));
+  margin-top: 8px;
+  margin-left: auto;
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: var(--ui-radius);
+  background: #fff;
+  box-shadow: 0 8px 20px #082f4924;
+}
+.contact-fields:has(.ui-calendar) .ui-date-field { grid-column: 1 / -1; }
+.ui-calendar-heading, .ui-calendar-actions { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.ui-calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; margin-block: 10px; text-align: center; }
+.ui-calendar-grid span { padding-block: 4px; font-size: 11px; color: #4b5563; }
+.ui-calendar button { min-height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--ui-text); }
+.ui-calendar-heading button { min-width: 32px; font-size: 20px; }
+.ui-calendar button:hover:not(:disabled) { background: #f3f4f6; }
+.ui-calendar-grid button.outside { color: #6b7280; }
+.ui-calendar-grid button[aria-current="date"] { box-shadow: inset 0 0 0 1px var(--ui-brand); }
+.ui-calendar-grid button[aria-pressed="true"] { color: #082f49; background: var(--ui-selected); }
+.ui-calendar .ui-calendar-time { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+.ui-calendar .ui-calendar-time input { min-width: 0; height: 36px; margin: 0; }
+.ui-calendar-actions button { padding-inline: 10px; }
+.ui-calendar-actions button:last-child { background: var(--ui-brand); color: #fff; }
+.ui-calendar-actions button:last-child:disabled { background: var(--ui-disabled); color: #6b7280; cursor: default; }
+.ui-calendar-actions button:last-child:hover:not(:disabled) { background: var(--ui-brand-hover); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-button, .ui-search, .ui-segmented button {
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+}

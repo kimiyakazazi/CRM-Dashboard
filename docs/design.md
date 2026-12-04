@@ -4,6 +4,18 @@ This document guides the design and development of the CRM interface. The source
 
 ## Source of truth and token usage
 
+The current dashboard and Contacts use the production Nexa CRM component pages as visual references. Their local component colors and states are in `src/styles/components.css`. The current Figma button sheet includes brighter brand variants. The app uses the darker blue from its in-context Figma screens for filled actions with white text.
+
+| Figma component families | Where they are used |
+| --- | --- |
+| Button, Tags, Text Field, Dropdown & Select | Shared `Button`, `Badge` and `Field` in dashboard actions and contact forms |
+| Checkbox, Searchbar, Segmented Control, Pagination | Shared controls for customer search, contact selection and views, and revenue grouping |
+| Sidebar, Nav Item | App navigation, including the collapsed state |
+| Stat Card, Goal Card, Deal Card | Dashboard overview, revenue goal and pipeline |
+| Contact Card, Contact Drawer, Date Picker | Contact card and board layouts, editing and follow-up scheduling |
+
+The revenue charts use the sample series already in the app. The Motion page is a storyboard reference. The app currently uses short control transitions that respect reduced-motion preferences.
+
 - Prefer component tokens, then semantic tokens, then primitive tokens. For example, the primary button background resolves from `--button-filled-primary-background-default` to `--Surface-brand-medium-default` and then `--Brand-500`.
 - Use `var(...)` for colors, spacing, radii, and typography in components. Prefer semantic names and avoid unnecessary raw values or duplicate tokens.
 - The library tokens are not automatically loaded or synchronized in this project. Before using them in code, add the authoritative token stylesheet to the project and load it before component styles; verify aliases and their dependencies.
@@ -75,7 +87,7 @@ At narrow widths, prevent unintended horizontal scrolling in the main content an
 ## Interaction patterns and accessibility
 
 - Use semantic `button`, `a`, `label`, and `dialog` elements according to their behavior. Keep Tab order logical and focus indicators visible.
-- Hover must not be the only way to obtain information or perform an action. Provide suitable touch targets; 44×44px is a recommended target, not a token defined in the library.
+- Hover must not be the only way to obtain information or perform an action. Provide suitable touch targets; 44x44px is a recommended target, not a token defined in the library.
 - Test dialog opening and closing, focus returning to the trigger, Escape dismissal, validation, and success or error feedback.
 - Announce status messages to assistive technology as well as showing them visually. Do not rely on a temporary toast as the only source of important information.
 - Test contrast, text enlargement, keyboard use, and reduced-motion preferences in the actual implementation. A contrast ratio of at least 4.5:1 is an appropriate target for normal text.
@@ -92,6 +104,6 @@ The reviewed token file contains `:root` collections and does not define separat
 4. Layouts have been checked at different widths, with long text, and in the required writing direction.
 5. Differences in the current dashboard and new design decisions are documented. Do not claim full compliance without reviewing all components and tokens.
 
-## Dashboard v2 implementation
+## Dashboard v10 implementation
 
-The dashboard now follows Figma frame 246:438. Its local application tokens reflect that frame's indigo palette and do not replace or synchronize the separately reviewed Foundation token export described above. The greeting date, metrics, pipeline, and initial follow-ups are illustrative. Customer records remain in the existing `nexa-customers` browser storage; inbound calls add a customer with a locally saved next step and display it in the follow-up list. Follow-up completion is temporary for the current session, and call, email, notifications and navigation do not connect to external services. The scheduled time options are example labels, not calendar reminders.
+The dashboard uses Figma frame 504:1265 and local blue component styles. The greeting date, metrics, pipeline, and initial follow-ups are illustrative. Customer records remain in the existing `nexa-customers` browser storage. Inbound calls add a customer with a locally saved next step and display it in the follow-up list. Follow-up completion is temporary for the current session. Call, email, notifications and navigation do not connect to external services. The scheduled time options are sample labels and do not send calendar reminders.
