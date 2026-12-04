@@ -1,109 +1,135 @@
-# CRM Dashboard Design Guidelines
+# DESIGN.md — nexa CRM design system
 
-This document guides the design and development of the CRM interface. The source for token names, values, and aliases is `D:/CRM design system/token-library/tokens.css`. Consult that file for complete definitions and subsequent changes. Variable names are case-sensitive: preserve existing spellings such as `secondery`, `teritiary`, `Redius`, and `linehight` exactly.
+Source of truth: Figma file **Foundation** (`BRvJUvQKpVUpA4fpEAe4E3`). This file describes the rules, styles and documentation conventions used in it. If this file and Figma disagree, Figma wins.
 
-## Source of truth and token usage
+Owner: Kimiya Kazazi. Product: **nexa**, a CRM dashboard.
 
-The current dashboard and Contacts use the production Nexa CRM component pages as visual references. Their local component colors and states are in `src/styles/components.css`. The current Figma button sheet includes brighter brand variants. The app uses the darker blue from its in-context Figma screens for filled actions with white text.
+---
 
-| Figma component families | Where they are used |
-| --- | --- |
-| Button, Tags, Text Field, Dropdown & Select | Shared `Button`, `Badge` and `Field` in dashboard actions and contact forms |
-| Checkbox, Searchbar, Segmented Control, Pagination | Shared controls for customer search, contact selection and views, and revenue grouping |
-| Sidebar, Nav Item | App navigation, including the collapsed state |
-| Stat Card, Goal Card, Deal Card | Dashboard overview, revenue goal and pipeline |
-| Contact Card, Contact Drawer, Date Picker | Contact card and board layouts, editing and follow-up scheduling |
+## 1. Principles
 
-The revenue charts use the sample series already in the app. The Motion page is a storyboard reference. The app currently uses short control transitions that respect reduced-motion preferences.
+1. **Use the library, not new shapes.** Build from existing components and variables. Never hard-code colours, radii or spacing when a token exists.
+2. **One component, one page.** Every component page has the same three frames (section 6).
+3. **Documentation is part of the component.** A component is not finished until it has a set, a verification frame and a usage frame.
+4. **Measure, do not guess.** Contrast, heights and token coverage come from the real nodes.
+5. **Say what is missing.** Every usage frame ends with a *Known gaps* box.
+6. **v9 (`393:2295`) stays untouched.**
 
-- Prefer component tokens, then semantic tokens, then primitive tokens. For example, the primary button background resolves from `--button-filled-primary-background-default` to `--Surface-brand-medium-default` and then `--Brand-500`.
-- Use `var(...)` for colors, spacing, radii, and typography in components. Prefer semantic names and avoid unnecessary raw values or duplicate tokens.
-- The library tokens are not automatically loaded or synchronized in this project. Before using them in code, add the authoritative token stylesheet to the project and load it before component styles; verify aliases and their dependencies.
-- `src/styles/tokens.css` contains dashboard-specific tokens and states that it is not a complete Foundation export. `src/styles/dashboard.css` also contains raw values. Do not assume these are equivalent or bound to the library tokens; migration requires mapping and visual review.
-- When the source does not define a token or behavior, document it as a proposal and obtain a design decision. Do not present invented values or states as design-system rules.
+## 2. Figma file map
 
-## Color
+| Page | Purpose |
+|---|---|
+| `🧩 Foundation`, `🛡️ Tokens Document`, `🛡️ Icons`, `🛡️ Logo`, `🛡️ Thumbnail` | Tokens, icons, brand |
+| `💠 <Component>` | One page per component (see section 7) |
+| `📃 Layout`, `Dashboard`, `CRM` | Screens built from components |
+| `📊 Revenue chart`, `🎬 Motion` | Chart and motion work |
+| `Test …` | Scratch pages. Do not build on them |
 
-Choose tokens according to their semantic role:
+Page names have leading spaces (for example `   💠 Button`). Find pages by regex, not by exact name.
 
-| Use | System tokens |
-| --- | --- |
-| Background | `--Background-primary`, `--Background-secondery`, `--Background-teritiary` |
-| Surface | `--Surface-primary-default`, `--Surface-primary-hover`, `--Surface-secondery-default`, `--Surface-secondery-hover` |
-| Brand | `--Surface-brand-medium-default`, `--Surface-brand-medium-hover`, `--Surface-brand-Soft-default`, `--Surface-brand-Soft-hover` |
-| Text | `--Text-primary`, `--Text-secondery`, `--Text-brand`, `--Text-inverse` |
-| Border and icon | `--Border-primary-default`, `--Border-primary-hover`, `--Border-brand`, `--Icon-primary`, `--Icon-secondery`, `--Icon-brand` |
-| Status | The defined `--Background-*`, `--Surface-*`, `--Text-*`, and `--Icon-*` families for `success`, `warning`, `error`, and `info` |
+## 3. Variables (tokens)
 
-The library's current brand palette uses indigo: `--Brand-500` is `#6366f1` and `--Brand-600` is `#4f46e5`. The dashboard uses `#6366f1` for its local `--color-brand`, matching the primary button in Figma frame 246:438; its local tokens are not synchronized with the library. Do not communicate status through color alone: include meaningful text or an icon. Check contrast for actual text, control, and surface combinations; the presence of a token does not guarantee sufficient contrast.
+Collections: **Brand Tokens**, **Neutral Tokens**, **⭐ Semantic Colors**, **Global Tokens**, **⭐ Semantic Radius**, **⭐ Semantic Spacing**, **Type Global**, **⭐ Semantic Typography**, **💎 Component Tokens**.
 
-## Typography
+Rules:
+- Components bind to **Component Tokens** (`button/…`, `field/…`, `checkbox/…`, `tag/…`, `segmented/…`, `pagination/…`, `nav-item/…`) or to **Semantic** tokens (`Surface/primary`, `Text/primary`, `Text/secondary`, `Icon/secondary`, `Border/secondary`).
+- Raw palette values (`Colors/gray/500`, `Neutral/500`) are only referenced by tokens, never by components.
+- Every fill and stroke in a component should be bound. Token coverage is reported in each verification frame.
 
-- The primary family is `--Fontname`, which aliases `--family-sans: Inter`. Load the font and provide appropriate fallbacks. Persian text requires a font with Persian coverage; the reviewed library does not specify one.
-- Available sizes include `--size-xs: 12px`, `--size-sm: 14px`, `--size-base: 16px`, `--size-lg: 18px`, `--size-xl: 20px`, `--size-2xl: 24px`, `--size-3xl: 30px`, and larger sizes through `--size-9xl`.
-- Select weights using tokens such as `--weight-normal: 400`, `--weight-medium: 500`, `--weight-semibold: 600`, and `--weight-bold: 700`. Use the existing `--leading-*` and `--tracking-*` tokens for line height and letter spacing.
-- Label MD is the only semantic typography role defined in this export: `--Label-MD-fontsize`, `--Label-MD-linehight`, and `--Label-MD-weight`. Mappings for headings, body text, and descriptions require separate decisions.
+Neutral palette contrast on white (use this when choosing a token):
 
-## Spacing and layout
+| Token | Hex | Contrast | Use |
+|---|---|---|---|
+| Neutral/300 | `#d1d5db` | 1.47 | Decorative borders only |
+| Neutral/400 | `#9ca3af` | 2.54 | Disabled text only |
+| Neutral/500 | `#6b7280` | 4.83 | Placeholder, secondary text, 3:1 borders |
+| Neutral/600 | `#4b5563` | 7.56 | Helper text |
+| Neutral/800 | `#1f2937` | 14.68 | Body and label text |
 
-Primitive spacing tokens range from `--Spacing-0` to `--Spacing-96`. Common examples are `--Spacing-1: 4px`, `--Spacing-2: 8px`, `--Spacing-3: 12px`, `--Spacing-4: 16px`, `--Spacing-5: 20px`, `--Spacing-6: 24px`, and `--Spacing-10: 40px`.
+Open issue: field borders (`field/border/default` = Neutral/300, `field/border/hover` = Neutral/400) are below 3:1. A mid step (for example Neutral/450) is proposed but not added.
 
-| Role | Semantic token and current value |
-| --- | --- |
-| Gap between elements | `--Gap-XS: 6px`, `--Gap-SM: 10px`, `--Gap-MD: 12px`, `--Gap-LG: 16px`, `--Gap-XL: 24px` |
-| Internal padding | `--Padding-XS: 4px`, `--Padding-SM: 8px`, `--Padding-MD: 12px`, `--Padding-LG: 16px`, `--Padding-XL: 24px` |
-| Gap between sections | `--Layout-section-gap: 40px` |
+## 4. Component rules
 
-The table values resolve from the current aliases; use the alias in code. Keep spacing consistent between similar elements and ensure layouts accommodate longer or translated text.
+- **Sizes** use the names of the set (`Large/Medium/Small` for fields, `MD/SM/Tiny` for buttons). Large and MD are the default and meet the 44 px target. Smaller sizes are for dense, pointer-driven UI.
+- **Radius:** fields and buttons 12 px, tags are pills (999), checkbox box 6 px.
+- **States** every interactive component has: Default, Hover, Focus (or Focused), Disabled. Add Pressed, Error, Selected or Active only when the behaviour needs it.
+- **Focus** is always visible: a 2 px ring outside (buttons, nav items, checkbox) or a 2 px dark border (fields).
+- **Disabled** text is exempt from contrast but must be explained nearby.
+- **Colour is never the only signal.** Pair it with text, an icon or a shape.
+- **Button:** one Primary per view. Destructive for delete, always with Cancel. Destructive Hover text uses `#b91c1c` on `#fef2f2` (5.91:1).
+- **Properties:** use Figma component properties for text, booleans and instance swaps. Keys look like `Label#378:0`. Variant property names are `Style`, `Size`, `State`, `Icon`, `Type`, `Color` and so on.
 
-## Radius
+## 5. Writing rules (UI copy and documentation)
 
-| Semantic token | Primitive alias | Value |
-| --- | --- | --- |
-| `--none` | `--Redius-0` | 0px |
-| `--sm` | `--Redius-0_5` | 2px |
-| `--md` | `--Redius-3` | 12px |
-| `--lg` | `--Redius-4` | 16px |
-| `--xl` | `--Redius-5` | 20px |
-| `--full` | `--Redius-Full` | 999px |
+- Sentence case. No full stop in labels. No “Click here”, no “Please”.
+- Labels are short nouns or verbs: *Email*, *Save changes*, *Add contact*.
+- Errors say what is wrong and how to fix it.
+- Design text is **English**. Do not translate design text into Persian.
 
-Use `--button-Redius` for buttons; it aliases `--md`. Current dashboard radii, such as `--radius-md: 9px`, differ and must not be assumed equivalent to similarly named semantic tokens.
+## 6. Documentation convention (per component page)
 
-## Component guidelines
+Three frames side by side, left to right, 136 px apart, aligned at the same top:
 
-- **Button:** Use a reusable component. For filled primary buttons, use `--button-filled-primary-background-default`, `--button-filled-primary-background-hover`, and `--button-filled-primary-Text-icon`. Tokens for filled secondary and outlined primary/secondary buttons also exist in the `components token` collection; use only roles that are actually defined. Focus and disabled states and sizes are not fully specified in this export and require design decisions.
-- **Card:** Select appropriate semantic tokens for surface, text, border, padding, and radius. Maintain a clear hierarchy between the title and content. The reviewed file contains no dedicated card tokens.
-- **Badge and status:** Combine the appropriate status surface and text with readable labels, and check contrast. Color must not be the only carrier of meaning. This export defines no dedicated badge tokens.
-- **Form:** Provide a visible label, an appropriate input type, and an associated error message for each field. A placeholder does not replace a label. Error, disabled, and focus states must be distinguishable.
-- **Icon:** Hide decorative icons from assistive technology. Give icon-only buttons an accessible name. Use `--Icon-*` tokens appropriate to the icon's role.
-- **Existing code:** `src/components/ui.jsx` provides `Button`, `Card`, `Badge`, `Avatar`, and `SectionHeading`. Before creating a similar component, check whether an existing one can be reused and whether it supports the primary system tokens. Its existence does not establish full design-system compliance.
+1. **`1 · <Name> — Component set`** — the component set(s), arranged as a matrix. White frame, radius 32.
+2. **`2 · <Name> — Visual verification`** — read from the set itself:
+   - Title (44 Semi Bold), subtitle, nav chips.
+   - Four summary tiles (green = pass, amber = issue): Variants · Fills use tokens · Contrast · Height.
+   - Numbered sections: Anatomy (live instance with numbered markers and legend) · specs per axis (Size, Type, …) · States and contrast (live instance + ratios) · Tokens.
+3. **`3 · <Name> — Usage guidance`** — for designers and developers:
+   - Choose (style, size, type) cards with live previews.
+   - Build / parts cards.
+   - States cards.
+   - Do and don’t (green and red cards, one sentence each).
+   - Content and accessibility (two cards: Writing, Accessibility).
+   - Developer handoff (Figma property → code prop, and tokens).
+   - **Known gaps** (amber box).
 
-## Responsive rules
+Visual style of the frames:
 
-The reviewed token library does not define semantic breakpoints. In the current dashboard implementation, `900px` changes the metrics grid to two columns and the main content to one column; at `600px`, the sidebar becomes horizontal navigation and the layout becomes more compact. These are current project rules, not confirmed design-system breakpoints.
+| Item | Value |
+|---|---|
+| Frame width | 1480 (content 1352, margin 64) |
+| Frame radius | 32 |
+| Card | `#f5f6f8`, radius 24; preview area white, radius 16 |
+| Section header | 36 px grey circle with number, title 24 Semi Bold, description 14 muted |
+| Title / body | Inter Semi Bold 44 / Regular 13–16 |
+| Text colours | text `#1a1d23`, muted `#5b6270`, border `#e5e7eb` |
+| Pass / fail / warn | `#16a34a` / `#dc2626` / `#d97706` |
+| Accent (markers) | `#0369a1` |
 
-At narrow widths, prevent unintended horizontal scrolling in the main content and overlapping text or controls. Keep functionality accessible by touch and keyboard. For RTL pages, check ordering and spacing using CSS logical properties.
+Rules for documentation:
+- Previews are **real component instances**, never redrawn shapes.
+- Keep tables to a minimum. Prefer cards with a title, one sentence and one note.
+- Contrast values are computed from the variant fills. Do not type them by hand.
+- Do not delete earlier documentation. Rename it `(previous)` and move it away.
 
-## Interaction patterns and accessibility
+## 7. Component status
 
-- Use semantic `button`, `a`, `label`, and `dialog` elements according to their behavior. Keep Tab order logical and focus indicators visible.
-- Hover must not be the only way to obtain information or perform an action. Provide suitable touch targets; 44x44px is a recommended target, not a token defined in the library.
-- Test dialog opening and closing, focus returning to the trigger, Escape dismissal, validation, and success or error feedback.
-- Announce status messages to assistive technology as well as showing them visually. Do not rely on a temporary toast as the only source of important information.
-- Test contrast, text enlargement, keyboard use, and reduced-motion preferences in the actual implementation. A contrast ratio of at least 4.5:1 is an appropriate target for normal text.
+| Page | Frames 1–3 | Notable gaps |
+|---|---|---|
+| Button | done | No Loading state. SM and Tiny below 44 px. Old `button` set still on the page |
+| Text Field | done | Default and Hover border below 3:1. No Read-only or textarea |
+| Dropdown & Select | done | Same border issue. No multi-select, search or empty state |
+| Checkbox | done | Box border below 3:1 in Default, Focus, Hover. SM is 16 px |
+| Search Bar | done | Border below 3:1. No clear button |
+| Tags | done | Action tag has no loading state. Outlined and Dot contrast not measured |
+| Segmented Control | done | 2 to 4 options only. No icon-only |
+| Pagination | done | SM below touch target. No rows-per-page |
+| Nav Item | done | No sub-menu. No tooltip in set |
+| Sidebar | done | Toggle border 1.24:1. No mobile layout |
+| Stat Card | done | No loading, empty or error state |
+| Goal Card | done | 7 of 91 paints not bound to tokens. Only title and subtitle are properties |
+| Deal Card | done | No selected or dragging state |
+| Contact Card | done | Edit shows on hover only |
+| Contact Drawer | done | One variant. No saving or error state |
+| Date Picker | done | Outside days 2.54:1. No min and max date |
 
-## Themes and open decisions
+Not yet documented in the 3-frame format: Dashboard and CRM screens, Logo, Revenue chart, Motion.
 
-The reviewed token file contains `:root` collections and does not define separate light and dark modes. Do not invent dark-mode values. Complete typography roles, additional component-specific tokens, control sizes and states, official breakpoints, and a Persian font are not specified in this export. Consult the current design-system source or obtain a design decision before establishing them.
+## 8. Accessibility baseline
 
-## Review checklist
-
-1. The token name and alias chain exist in the source, and the stylesheet is actually loaded.
-2. Color, spacing, radius, and typography use appropriate roles without unnecessary raw values.
-3. Interactive states, error messages, contrast, focus, and control names have been checked.
-4. Layouts have been checked at different widths, with long text, and in the required writing direction.
-5. Differences in the current dashboard and new design decisions are documented. Do not claim full compliance without reviewing all components and tokens.
-
-## Dashboard v10 implementation
-
-The dashboard uses Figma frame 504:1265 and local blue component styles. The greeting date, metrics, pipeline, and initial follow-ups are illustrative. Customer records remain in the existing `nexa-customers` browser storage. Inbound calls add a customer with a locally saved next step and display it in the follow-up list. Follow-up completion is temporary for the current session. Call, email, notifications and navigation do not connect to external services. The scheduled time options are sample labels and do not send calendar reminders.
+- Text 4.5:1. Non-text UI (borders, icons that carry meaning) 3:1.
+- Touch target 44 px. Document every exception.
+- Keyboard: every control reachable, visible focus, logical order.
+- Do not rely on colour alone. Do not rely on placeholder as a label.
+- Screen readers: real elements (`button`, `input`, `label`, `nav`), `aria-current`, `aria-invalid`, `aria-expanded` where relevant.
