@@ -26,4 +26,6 @@ Dashboard CSS custom properties live in `src/styles/tokens.css`; use them as `va
 
 ## Design documentation
 
+With the development or preview server running, go to `/docs/design-system.html` to open Foundation Mission Edition. Its React components, styles and Figma content live in `src/foundation/`.
+
 See [Figma Foundation documentation](docs/FIGMA-DOCUMENTATION.md) for the snapshot of the updated Figma documentation, [design guidelines](docs/design.md) for the separately reviewed token export and project guidance, and the [visual design-system reference](docs/design-system.html).
