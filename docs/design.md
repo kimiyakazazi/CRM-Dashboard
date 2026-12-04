@@ -105,6 +105,8 @@ Rules for documentation:
 
 ## 7. Component status
 
+See the [component documentation index](components/README.md) for the latest usage guidance, visual verification, and direct Figma frame links for each component.
+
 | Page | Frames 1–3 | Notable gaps |
 |---|---|---|
 | Button | done | No Loading state. SM and Tiny below 44 px. Old `button` set still on the page |
