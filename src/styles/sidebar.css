@@ -2,6 +2,7 @@
   align-self: flex-start;
   position: sticky;
   top: 0;
+  z-index: 1;
   height: min(960px, 100dvh);
   min-height: 650px;
   gap: 24px;
@@ -39,8 +40,10 @@
 }
 .sidebar-toggle {
   position: absolute;
-  right: 8px;
-  bottom: -16px;
+  /* Center on the two one-pixel divider strokes. */
+  right: -0.5px;
+  bottom: -0.5px;
+  transform: translate(50%, 50%);
   display: grid;
   place-items: center;
   width: 32px;

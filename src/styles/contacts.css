@@ -49,14 +49,41 @@
   font-weight: 600;
 }
 .contact-name:hover { text-decoration: underline; }
-.contact-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+.contact-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr)); gap: 16px; }
 .contact-record { padding: 16px; }
 .contact-record:hover { border-color: #9ca3af; }
 .contact-record.is-selected { border-color: #0369a1; background: #f0f9ff; }
 .contact-record--board { padding: 12px; }
 .contact-record-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.contact-record-identity { display: grid; justify-items: start; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
 .contact-record ul { display: grid; gap: 8px; padding: 0; margin: 16px 0 0; list-style: none; }
 .contact-record li { display: flex; gap: 8px; align-items: center; overflow-wrap: anywhere; }
+.contacts-panel .contact-record--cards { display: grid; align-content: start; gap: 14px; padding: 18px; border-radius: 12px; }
+.contact-record--cards .contact-record-heading { flex-wrap: nowrap; align-items: flex-start; gap: 14px; }
+.contact-record--cards .contact-record-heading > .avatar {
+  width: 48px;
+  height: 48px;
+  background: #f3f4f6;
+  color: #1f2937;
+  font-size: 15px;
+}
+.contact-record--cards .contact-record-identity { flex: 1; align-self: center; }
+.contact-record--cards .contact-name { font-size: 16px; }
+.contact-record--cards .ui-checkbox { margin: 0; }
+.contact-record-facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 12px; margin: 0; }
+.contact-record-facts dt { color: #374151; font-size: 12px; }
+.contact-record-facts dd { margin: 4px 0 0; color: #1f2937; font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.contact-record .contact-record-details { gap: 6px; margin: 0; padding: 10px 14px; border-radius: 12px; background: #f3f4f6; }
+.contact-record-details li { gap: 10px; min-width: 0; }
+.contact-record-details li > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.contact-record-details .contact-icon { width: 16px; height: 16px; }
+.contact-record-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-top: 1px solid var(--color-border); padding-top: 14px; color: #6b7280; font-size: 13px; }
+.contact-record-footer > span { display: inline-flex; align-items: center; gap: 6px; }
+.contact-record-footer > span + span { padding-left: 10px; border-left: 1px solid #d1d5db; }
+.contact-record-footer .contact-icon { width: 16px; height: 16px; }
+.contact-owner-icon { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #f3f4f6; }
+.contact-owner-icon .contact-icon { width: 14px; height: 14px; }
+.contact-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .contact-board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 1fr); gap: 12px; overflow-x: auto; }
 .contact-board > section { border-radius: 12px; background: var(--color-surface-muted); padding: 12px; }
 .contact-board h2 { font-size: 15px; }

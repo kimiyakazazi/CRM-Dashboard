@@ -7,6 +7,14 @@ const statuses = ['New', 'Contacted', 'Qualified', 'Follow-up', 'Won'];
 const views = ['Table', 'Cards', 'Board'];
 const tones = { New: 'blue', Contacted: 'amber', Qualified: 'green', Won: 'green' };
 const pageSize = 7;
+const euro = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0 });
+const followupFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+function followupText(contact) {
+  if (contact.followupLabel) return contact.followupLabel;
+  const date = new Date(contact.followupDate);
+  return Number.isNaN(date.valueOf()) ? '-' : followupFormat.format(date);
+}
 
 function Icon({ name }) {
   return <img className="contact-icon" src={`${import.meta.env.BASE_URL}assets/contacts/${name}.png`} alt="" />;
@@ -34,7 +42,12 @@ function ContactDrawer({ customer, owners, onClose, onSave }) {
       event.currentTarget.elements.name.focus();
       return;
     }
-    onSave({ ...customer, ...updated, name: updated.name.trim() });
+    onSave({
+      ...customer,
+      ...updated,
+      name: updated.name.trim(),
+      followupLabel: updated.followupDate === customer.followupDate ? customer.followupLabel : undefined,
+    });
   }
 
   return (
@@ -88,24 +101,40 @@ function ContactDrawer({ customer, owners, onClose, onSave }) {
 }
 
 function ContactCard({ contact, layout, selected, onSelect, onEdit }) {
+  const isGrid = layout === 'Cards';
+  const amount = contact.dealValue;
+  const dealValue = amount !== '' && amount != null && Number.isFinite(Number(amount)) ? euro.format(Number(amount)) : '-';
   const details = [
-    ['building-3', contact.company],
-    ['call', contact.phone],
-    ['sms', contact.email],
-    ['user', contact.owner],
-    ['clock', contact.lastActivity],
+    ['sms', 'Email', contact.email],
+    ['call', 'Phone', contact.phone],
+    ['building-3', 'Company', contact.company],
   ];
   return (
     <Card as="article" className={`contact-record contact-record--${layout.toLowerCase()}${selected ? ' is-selected' : ''}`}>
       <div className="contact-record-heading">
         <ContactAvatar name={contact.name} />
-        <button className="contact-name" onClick={onEdit}>{contact.name}</button>
-        <Status value={contact.status} />
-        {layout === 'Cards' && <Checkbox aria-label={`Select ${contact.name}`} checked={selected} onChange={onSelect} />}
+        <div className="contact-record-identity">
+          <button type="button" className="contact-name" onClick={onEdit}>{contact.name}</button>
+          <Status value={contact.status} />
+        </div>
+        {isGrid && <Checkbox aria-label={`Select ${contact.name}`} checked={selected} onChange={onSelect} />}
       </div>
-      <ul>{(layout === 'Board' ? details.filter(([name]) => name === 'building-3' || name === 'user') : details).filter(([, value]) => value).map(([name, value]) => (
-        <li key={name}><Icon name={name} />{value}</li>
-      ))}</ul>
+      {isGrid ? <>
+        <dl className="contact-record-facts">
+          <div><dt>Deal value</dt><dd>{dealValue}</dd></div>
+          <div><dt>Next follow-up</dt><dd>{followupText(contact)}</dd></div>
+        </dl>
+        <ul className="contact-record-details">{details.map(([name, label, value]) => (
+          <li key={name}><Icon name={name} /><span className="contact-sr-only">{label}: </span><span>{value || '-'}</span></li>
+        ))}</ul>
+        <footer className="contact-record-footer">
+          <span><span className="contact-owner-icon"><Icon name="user" /></span>{contact.owner || 'Unassigned'}</span>
+          <span><Icon name="clock" />{contact.lastActivity || 'No activity'}</span>
+        </footer>
+      </> : <ul>
+        {contact.company && <li><Icon name="building-3" />{contact.company}</li>}
+        {contact.owner && <li><Icon name="user" />{contact.owner}</li>}
+      </ul>}
     </Card>
   );
 }

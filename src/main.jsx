@@ -4,7 +4,7 @@ import { Avatar, Badge, Button, Card, Checkbox, Field, SearchField, SectionHeadi
 import Contacts from './components/Contacts';
 import Sidebar from './components/Sidebar';
 import { DealPipeline, HotLeads, RecentActivity, RevenueAndGoal, SalesControls, SalesMetrics } from './components/DashboardOverview';
-import { initialCustomers } from './data/sample';
+import { enrichLegacySamples, initialCustomers } from './data/sample';
 import './styles/tokens.css';
 import './styles/dashboard.css';
 import './styles/sidebar.css';
@@ -29,7 +29,7 @@ function CustomerDialog({open,onClose,onSave}) {
 function App(){
  const [route,setRoute]=useState(()=>window.location.hash);
  const isContacts=route==='#crm';
- const [customers,setCustomers]=useState(()=>{try{const value=JSON.parse(localStorage.getItem('nexa-customers'));return Array.isArray(value)?value:initialCustomers}catch{return initialCustomers}});
+ const [customers,setCustomers]=useState(()=>{try{const value=JSON.parse(localStorage.getItem('nexa-customers'));return Array.isArray(value)?enrichLegacySamples(value):initialCustomers}catch{return initialCustomers}});
  const [search,setSearch]=useState(''),[open,setOpen]=useState(false),[notice,setNotice]=useState(''),[tab,setTab]=useState('Today'),[done,setDone]=useState([]);
  const searchRef=useRef(null), inboundRef=useRef(null);
  useEffect(()=>{
