@@ -6,7 +6,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         dashboard: fileURLToPath(new URL('./index.html', import.meta.url)),
-        designSystem: fileURLToPath(new URL('./docs/design-system.html', import.meta.url)),
+        designSystem: fileURLToPath(new URL('./design-system.html', import.meta.url)),
       },
     },
   },

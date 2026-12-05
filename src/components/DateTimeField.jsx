@@ -56,9 +56,9 @@ export default function DateTimeField({ name, label, defaultValue = '' }) {
     </button>
     {open && <div id={panelId} className="ui-calendar" role="group" aria-label="Choose follow-up date and time">
       <div className="ui-calendar-heading">
-        <button type="button" aria-label="Previous month" onClick={() => changeMonth(-1)}><</button>
+        <button type="button" aria-label="Previous month" onClick={() => changeMonth(-1)}>‹</button>
         <strong aria-live="polite">{monthFormat.format(month)}</strong>
-        <button type="button" aria-label="Next month" onClick={() => changeMonth(1)}>></button>
+        <button type="button" aria-label="Next month" onClick={() => changeMonth(1)}>›</button>
       </div>
       <div className="ui-calendar-grid">
         {weekDays.map(weekday => <span key={weekday} aria-hidden="true">{weekday}</span>)}

@@ -1,0 +1,14 @@
+{
+  "hosting": {
+    "public": "dist",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "redirects": [
+      { "source": "/docs/mission-edition.html", "destination": "/design-system", "type": 301 },
+      { "source": "/docs/design-system.html", "destination": "/design-system", "type": 301 }
+    ],
+    "rewrites": [
+      { "source": "/design-system", "destination": "/design-system.html" },
+      { "source": "**", "destination": "/index.html" }
+    ]
+  }
+}

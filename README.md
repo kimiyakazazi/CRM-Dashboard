@@ -26,6 +26,8 @@ Dashboard CSS custom properties live in `src/styles/tokens.css`; use them as `va
 
 ## Design documentation
 
-With the development or preview server running, go to `/docs/design-system.html` to open Foundation Mission Edition. Its React components, styles and Figma content live in `src/foundation/`.
+With the development or preview server running, go to `/design-system` for the [Foundation token documentation](https://www.figma.com/design/BRvJUvQKpVUpA4fpEAe4E3/Nexa-CRM?node-id=1391-27514). The page covers token architecture, colour, typography, spacing, radius, component coverage, and open findings. Use the Token explorer to search and filter the 566 tokens and inspect their aliases and mode values. The token values come from the dated Figma snapshot in `src/foundation/token-snapshot.json`. The Components tab loads the 16 guides from `docs/components/`. The Mission Edition overview is available at `/design-system?view=mission`.
 
-See [Figma Foundation documentation](docs/FIGMA-DOCUMENTATION.md) for the snapshot of the updated Figma documentation, [design guidelines](docs/design.md) for the separately reviewed token export and project guidance, and the [visual design-system reference](docs/design-system.html).
+Firebase Hosting serves the same path and redirects the old documentation URLs.
+
+See [Figma Foundation documentation](docs/FIGMA-DOCUMENTATION.md) for the snapshot of the updated Figma documentation, [design guidelines](docs/design.md) for the separately reviewed token export and project guidance, and the [visual design-system entry point](design-system.html).
