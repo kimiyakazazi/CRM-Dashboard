@@ -15,7 +15,7 @@ Project guidance
 - `src/data/sample.js` contains initial customers and follow-ups. Metrics, follow-ups and pipeline figures are illustrative rather than derived from live data.
 - `src/components/ui.jsx` defines reusable `Button`, `Card`, `Badge`, `Avatar`, and `SectionHeading` components, exported through `src/components/index.js`. Reuse or extend them when appropriate.
 - `src/styles/tokens.css` defines dashboard-specific CSS variables; `src/styles/dashboard.css` contains the dashboard styles. Both are imported in `src/main.jsx`. Static icons live in `public/assets/`.
-- `docs/design.md` describes the separately reviewed token export and design guidance. `docs/FIGMA-DOCUMENTATION.md` is a dated snapshot of Foundation documentation. `docs/design-system.html` is a standalone visual reference based on that snapshot.
+- `docs/design.md` describes the separately reviewed token export and design guidance. `docs/FIGMA-DOCUMENTATION.md` is a dated snapshot of Foundation documentation. `docs/design-system.html` is a standalone visual reference based on that snapshot. `docs/foundation-site/` is a standalone docs site (tokens, NexaDS preview components, `build.mjs`); edit `src/` or `foundation/` and run `npm run docs:foundation` instead of editing its `index.html`. It is not wired into the app.
 
 ## Data and behavior
 

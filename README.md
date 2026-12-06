@@ -26,4 +26,4 @@ Dashboard CSS custom properties live in `src/styles/tokens.css`; use them as `va
 
 ## Design documentation
 
-See [Figma Foundation documentation](docs/FIGMA-DOCUMENTATION.md) for the snapshot of the updated Figma documentation, [design guidelines](docs/design.md) for the separately reviewed token export and project guidance, and the [visual design-system reference](docs/design-system.html).
+See [Figma Foundation documentation](docs/FIGMA-DOCUMENTATION.md) for the snapshot of the updated Figma documentation, [design guidelines](docs/design.md) for the separately reviewed token export and project guidance, the [visual design-system reference](docs/design-system.html), and the [Foundation docs site](docs/foundation-site/README.md). The docs site is a HeroUI-style page with live components for every Foundation token and component; rebuild it with `npm run docs:foundation`.
